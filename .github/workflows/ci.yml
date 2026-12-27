@@ -1,0 +1,15 @@
+name: CI
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: testpassword123
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker compose up -d --build
+      - run: curl -f --retry 10 --retry-delay 3 --retry-all-errors http://localhost:5000
+      - if: failure()
+        run: docker compose logs
