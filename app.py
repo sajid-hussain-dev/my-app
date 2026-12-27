@@ -17,5 +17,5 @@ def home():
         cur.execute("SELECT count(*) FROM visits")
         total = cur.fetchone()[0]
     conn.close()
-    return f"Redis count: {count}, Database count: {total}"
+    return f"Total visits: {count}, Database count: {total}"
 
